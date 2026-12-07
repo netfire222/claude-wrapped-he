@@ -25,6 +25,15 @@
           "value": "*"
         }
       ]
+    },
+    {
+      "source": "/wp-page.html",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
     }
   ]
 }
