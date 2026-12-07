@@ -11,6 +11,7 @@ import { Worker } from 'node:worker_threads';
 import { fileURLToPath } from 'node:url';
 import { execSync, spawn } from 'node:child_process';
 import { scanChatExport } from './chat-export.mjs';
+import { standalonePrompt } from './common.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SKILL = path.resolve(HERE, '..');
@@ -149,7 +150,7 @@ try {
     const dd = (A.days[k] ||= { prompts: 0, msgs: 0, minutes: 0, tokens: 0, sessions: 0, history: true });
     dd.prompts++; A.prompts++; extraPrompts++;
     A.hours[d.getHours()]++; A.weekdays[d.getDay()]++;
-    if (!A.firstPrompt || d.getTime() < A.firstPrompt.ts) A.firstPrompt = { ts: d.getTime(), text: t.replace(/\s+/g, ' ').slice(0, 160), project: o.project ? path.basename(o.project) : null };
+    if (standalonePrompt(t) && (!A.firstPrompt || d.getTime() < A.firstPrompt.ts)) A.firstPrompt = { ts: d.getTime(), text: t.replace(/\s+/g, ' ').slice(0, 160), project: o.project ? path.basename(o.project) : null };
   }
 } catch {}
 try {

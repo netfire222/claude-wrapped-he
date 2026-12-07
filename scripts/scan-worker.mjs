@@ -3,7 +3,7 @@
 import { parentPort, workerData } from 'node:worker_threads';
 import fs from 'node:fs';
 import path from 'node:path';
-import { GAP_CAP_MS, categorize, dayKey, inc, wordCount, newAgg, scorePrompt, scoreReply } from './common.mjs';
+import { GAP_CAP_MS, categorize, dayKey, inc, wordCount, newAgg, scorePrompt, scoreReply, standalonePrompt } from './common.mjs';
 
 const { files, year } = workerData;
 
@@ -247,7 +247,8 @@ function handleLine(line, S, isSub, touch) {
   
   if (S.textPrompts < 3) { S.text += ' ' + prompt.slice(0, 1500); S.textPrompts++; }
   const snippet = prompt.replace(/\s+/g, ' ').slice(0, 160);
-  if (!A.firstPrompt || ts < A.firstPrompt.ts) A.firstPrompt = { ts, text: snippet, project: projectName(S.cwd) };
+  const hasImg = Array.isArray(o.message?.content) && o.message.content.some(b => b && (b.type === 'image' || b.type === 'document'));
+  if (!cmd && standalonePrompt(prompt, hasImg) && (!A.firstPrompt || ts < A.firstPrompt.ts)) A.firstPrompt = { ts, text: snippet, project: projectName(S.cwd) };
   if (!A.longestPrompt || words > A.longestPrompt.words) A.longestPrompt = { ts, words };
 }
 

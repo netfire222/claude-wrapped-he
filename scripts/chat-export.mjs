@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { GAP_CAP_MS, categorize, dayKey, inc, newAgg, scorePrompt, scoreReply } from './common.mjs';
+import { GAP_CAP_MS, categorize, dayKey, inc, newAgg, scorePrompt, scoreReply, standalonePrompt } from './common.mjs';
 
 // ---------- minimal zip reader (stored and deflate entries, zip64 sizes) ----------
 function readZip(file) {
@@ -147,7 +147,7 @@ export function scanChatExport(input, year) {
         inc(A.entrypoints, 'claude.ai');
         const words = scorePrompt(A, text);
         if (S.textPrompts < 3) { S.text += ' ' + text.slice(0, 1500); S.textPrompts++; }
-        if (!A.firstPrompt || ts < A.firstPrompt.ts) A.firstPrompt = { ts, text: text.replace(/\s+/g, ' ').slice(0, 160), project: 'האפליקציה של קלוד' };
+        if (standalonePrompt(text, (m.files?.length || 0) + (m.attachments?.length || 0) > 0) && (!A.firstPrompt || ts < A.firstPrompt.ts)) A.firstPrompt = { ts, text: text.replace(/\s+/g, ' ').slice(0, 160), project: 'האפליקציה של קלוד' };
         if (!A.longestPrompt || words > A.longestPrompt.words) A.longestPrompt = { ts, words };
       }
     }

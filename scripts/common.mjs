@@ -26,6 +26,14 @@ export function categorize(text) {
 
 export const pad = n => (n < 10 ? '0' + n : '' + n);
 export const dayKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+// The "first prompt of the year" slide should read on its own: skip prompts that only make sense
+// with an attached screenshot or file, bare links, slash commands, and one or two word messages.
+export const standalonePrompt = (text, hasFiles = false) => {
+  const t = String(text || '').trim();
+  if (!t || hasFiles || t.startsWith('/') || t.startsWith('<')) return false;
+  if (/^https?:\/\/\S+$/.test(t)) return false;
+  return t.split(/\s+/).filter(Boolean).length >= 4;
+};
 export const inc = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; };
 
 export function wordCount(s) {
