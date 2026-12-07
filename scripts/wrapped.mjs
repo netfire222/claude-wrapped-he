@@ -27,10 +27,6 @@ const log = (...a) => process.stderr.write(a.join(' ') + '\n');
 
 // ---------- find transcripts ----------
 const projectsDir = path.join(CLAUDE_DIR, 'projects');
-if (!fs.existsSync(projectsDir) && !CHAT) {
-  log(`לא נמצאה היסטוריה של Claude Code בתיקייה ${projectsDir}. עבדו קצת עם Claude Code, או הוסיפו --chat עם קובץ הייצוא של claude.ai.`);
-  process.exit(2);
-}
 function walk(dir, out) {
   let ents; try { ents = fs.readdirSync(dir, { withFileTypes: true }); } catch { return out; }
   for (const e of ents) {
@@ -48,9 +44,40 @@ for (const d of (fs.existsSync(projectsDir) ? fs.readdirSync(projectsDir, { with
   const files = walk(path.join(projectsDir, d.name), []);
   if (files.length) groups.push({ files, size: files.reduce((a, f) => a + f.size, 0) });
 }
+// Claude Cowork (desktop app) keeps each local session as Claude Code transcripts under
+// <app data>/Claude/local-agent-mode-sessions/**/.claude/projects. Read those too.
+const COWORK_ROOTS = [
+  path.join(os.homedir(), 'Library', 'Application Support', 'Claude', 'local-agent-mode-sessions'),
+  path.join(process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming'), 'Claude', 'local-agent-mode-sessions'),
+  path.join(os.homedir(), '.config', 'Claude', 'local-agent-mode-sessions'),
+];
+let coworkFiles = 0;
+function findProjectDirs(dir, depth, out) {
+  if (depth > 6) return out;
+  let ents; try { ents = fs.readdirSync(dir, { withFileTypes: true }); } catch { return out; }
+  for (const e of ents) {
+    if (!e.isDirectory()) continue;
+    const p = path.join(dir, e.name);
+    if (e.name === 'projects' && path.basename(dir) === '.claude') out.push(p);
+    else if (!['outputs', 'uploads', 'node_modules', '.git'].includes(e.name)) findProjectDirs(p, depth + 1, out);
+  }
+  return out;
+}
+if (!argv.includes('--no-cowork')) {
+  for (const root of [...new Set(COWORK_ROOTS)]) {
+    if (!fs.existsSync(root)) continue;
+    for (const pd of findProjectDirs(root, 0, [])) {
+      for (const d of fs.readdirSync(pd, { withFileTypes: true })) {
+        if (!d.isDirectory()) continue;
+        const files = walk(path.join(pd, d.name), []);
+        if (files.length) { coworkFiles += files.length; groups.push({ files, size: files.reduce((a, f) => a + f.size, 0) }); }
+      }
+    }
+  }
+}
 const totalFiles = groups.reduce((a, g) => a + g.files.length, 0);
 const totalBytes = groups.reduce((a, g) => a + g.size, 0);
-if (totalFiles) log(`סיכום ${YEAR} עם קלוד: קורא ${totalFiles} קובצי סשן (${(totalBytes / 1e9).toFixed(2)} GB) מתוך ${projectsDir}`);
+if (totalFiles) log(`סיכום ${YEAR} עם קלוד: קורא ${totalFiles} קובצי סשן (${(totalBytes / 1e9).toFixed(2)} GB)${coworkFiles ? `, מתוכם ${coworkFiles} מ-Cowork` : ''}`);
 const noHistory = () => {
   log(`\nלא נמצאו במחשב הזה סשנים של Claude Code משנת ${YEAR}, אז עדיין אין מה לסכם.`);
   log(`עבדו עם Claude Code כמה ימים והריצו שוב. לשנה קודמת: --year ${YEAR - 1}. עובדים בעיקר באפליקציה? ייצאו את הנתונים מ-claude.ai (הגדרות > פרטיות > ייצוא נתונים) והוסיפו --chat עם קובץ ה-ZIP.`);

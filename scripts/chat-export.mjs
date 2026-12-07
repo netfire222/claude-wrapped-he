@@ -129,6 +129,9 @@ export function scanChatExport(input, year) {
         if (b?.type !== 'tool_use') continue;
         if (/artifact/i.test(b.name || '') && (b.input?.command || 'create') === 'create') chat.artifacts++;
         if (/web_search/i.test(b.name || '')) { chat.webSearches++; A.webSearches++; }
+        // Skills in the Claude app: a Skill tool call, or Claude opening a skill's SKILL.md.
+        if (b.name === 'Skill' && b.input?.skill) inc(A.skills, String(b.input.skill).replace(/^\//, ''));
+        else { const sp = String(b.input?.path || b.input?.file_path || b.input?.command || '').match(/skills\/(?:[^\s'"]*\/)?([^\/\s'"]+)\/SKILL\.md/); if (sp) inc(A.skills, sp[1]); }
       }
       chat.attachments += (m.attachments?.length || 0) + (m.files?.length || 0);
       const model = m.model || conv.model;

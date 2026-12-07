@@ -40,6 +40,7 @@ const day = k => (A.days[k] ||= { prompts: 0, msgs: 0, minutes: 0, tokens: 0, se
 
 function projectName(cwd) {
   if (!cwd) return null;
+  if (/local-agent-mode-sessions|^\/sessions\/|^\/private\/var\/empty/.test(cwd)) return 'Cowork';
   // Worktrees live under <repo>/.claude/worktrees/<name>; credit the repo.
   const root = cwd.split(/[\\/]\.claude[\\/]worktrees[\\/]/)[0];
   return path.basename(root).replace(/[-_][0-9a-f]{6,}$/i, '') || null;
@@ -64,7 +65,7 @@ function humanText(content) {
 function processFile(file) {
   const isSub = /[\\/]subagents[\\/]/.test(file);
   const sessionId = path.basename(file, '.jsonl');
-  const project = file.split(/[\\/]projects[\\/]/)[1]?.split(/[\\/]/)[0] || 'unknown';
+  const project = /local-agent-mode-sessions/.test(file) ? 'Cowork' : (file.split(/[\\/]projects[\\/]/).pop()?.split(/[\\/]/)[0] || 'unknown');
   let stat;
   try { stat = fs.statSync(file); } catch { return; }
   A.files++; A.bytes += stat.size;

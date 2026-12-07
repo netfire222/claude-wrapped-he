@@ -504,9 +504,9 @@ if (CH && CH.conversations) {
       <div class="content">
         <div class="kicker a" style="--d:.1s">על ריפיט</div>
         <div class="h2 a mt1" style="--d:.2s">${(D.skills || []).length ? 'הסקילים' : 'הפקודות'} שהכי הרבה הפעלת.</div>
-        <div class="rank mt3">${list.slice(0, 5).map((s, i) => `<div class="row slideL" style="--d:${.5 + i*.18}s"><span class="n" style="color:#FFC53D">${i+1}</span><span class="t"><b class="ltr">/${esc(s.name)}</b><small>הופעל ${fmt(s.count)} פעמים</small></span></div>`).join('')}</div>
+        <div class="rank mt3">${list.slice(0, 5).map((s, i) => `<div class="row slideL" style="--d:${.5 + i*.18}s"><span class="n" style="color:#FFC53D">${i+1}</span><span class="t"><b class="ltr">/${esc(String(s.name).split(':').pop())}</b><small>הופעל ${s.count === 1 ? 'פעם אחת' : fmt(s.count) + ' פעמים'}</small></span></div>`).join('')}</div>
         <div class="spacer"></div>
-        <div class="body a" style="--d:1.8s"><span class="ltr">/${esc(list[0].name)}</span> היה השיר של השנה שלך.</div>
+        <div class="body a" style="--d:1.8s"><span class="ltr">/${esc(String(list[0].name).split(':').pop())}</span> היה השיר של השנה שלך.</div>
       </div>` });
   }
 }
@@ -738,7 +738,7 @@ const Card = (() => {
       items.slice(0, 3).forEach((it, i) => { x.font = F(800, 46); x.fillText(`${i + 1}`, cx, colY + 80 + i * 74); x.font = F(700, 44); x.fillText(ell(it, 380), cx + 52, colY + 80 + i * 74); }); };
     const genres = (D.useCases || []).filter(u => u._en !== 'Everything else').map(u => u.name);
     if ((D.models || []).length) col('המודלים המובילים', D.models.map(m => m.name), 80); else col('הז׳אנרים המובילים', genres, 80);
-    const sk = (D.skills || []).length ? D.skills.map(s => '/' + s.name) : (D.slash || []).length ? D.slash.map(s => '/' + s.name) : (D.tools || []).map(t => t.name);
+    const sk = (D.skills || []).length ? D.skills.map(s => '/' + String(s.name).split(':').pop()) : (D.slash || []).length ? D.slash.map(s => '/' + s.name) : (D.tools || []).map(t => t.name);
     if (sk.length) col((D.skills || []).length || (D.slash || []).length ? 'הסקילים המובילים' : 'הכלים המובילים', sk, 560);
     else if (CH) col('באפליקציה של קלוד', [fmt(CH.conversations) + ' שיחות', fmt(CH.artifacts) + ' תוצרים', fmt(CH.projects) + ' פרויקטים'], 560);
     // stats grid
