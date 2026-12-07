@@ -88,7 +88,7 @@ function messageText(m) {
   return typeof m.content === 'string' ? m.content : '';
 }
 
-const CHAT_PROJECT = 'Claude app chats';
+const CHAT_PROJECT = 'שיחות באפליקציה';
 
 // Turns the export into the same aggregate shape the Claude Code scanner produces, plus a chat summary.
 export function scanChatExport(input, year) {
@@ -147,7 +147,7 @@ export function scanChatExport(input, year) {
         inc(A.entrypoints, 'claude.ai');
         const words = scorePrompt(A, text);
         if (S.textPrompts < 3) { S.text += ' ' + text.slice(0, 1500); S.textPrompts++; }
-        if (!A.firstPrompt || ts < A.firstPrompt.ts) A.firstPrompt = { ts, text: text.replace(/\s+/g, ' ').slice(0, 160), project: 'the Claude app' };
+        if (!A.firstPrompt || ts < A.firstPrompt.ts) A.firstPrompt = { ts, text: text.replace(/\s+/g, ' ').slice(0, 160), project: 'האפליקציה של קלוד' };
         if (!A.longestPrompt || words > A.longestPrompt.words) A.longestPrompt = { ts, words };
       }
     }

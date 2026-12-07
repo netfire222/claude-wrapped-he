@@ -137,6 +137,8 @@ body{display:grid;place-items:center;transition:background .8s ease}
 .foot{font:500 2.4cqw/1.35 var(--mono);opacity:.65;margin-top:3cqw}
 .paused-ind{position:absolute;inset:0;display:none;place-items:center;z-index:45;pointer-events:none}
 .paused .paused-ind{display:grid}
+.stage.snapping{border-radius:0;box-shadow:none}
+.stage.snapping .slide.active *{animation-delay:0s!important;animation-duration:0s!important;transition:none!important}
 .paused-ind span{background:rgba(0,0,0,.55);color:#fff;font:700 3cqw/1 var(--mono);padding:3cqw 5cqw;border-radius:99cqw;letter-spacing:.1em}
 </style>
 </head>
@@ -149,6 +151,7 @@ body{display:grid;place-items:center;transition:background .8s ease}
   <div class="chrome" id="chrome">
     <span id="brandline">Claude Wrapped</span>
     <span class="btns">
+      <button id="btnSave" aria-label="שמירת השקף כתמונה" title="שמירת השקף כתמונה"><svg viewBox="0 0 24 24"><path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button id="btnPause" aria-label="Pause"><svg viewBox="0 0 24 24" id="icoPause"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
       <button id="btnSound" aria-label="Sound"><svg viewBox="0 0 24 24" id="icoSound"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
     </span>
@@ -785,7 +788,7 @@ const Player = (() => {
   function countUp(el) {
     el.querySelectorAll('[data-count]').forEach(n => { const to = +n.dataset.count || 0; const delay = parseFloat(getComputedStyle(n).animationDelay) || parseFloat(getComputedStyle(n.closest('.a,.pop') || n).animationDelay) || 0;
       const dur = 1400, st = performance.now() + delay * 1000; n.textContent = '0';
-      const step = now => { const k = Math.min(1, Math.max(0, (now - st) / dur)); const e = 1 - Math.pow(1 - k, 4); n.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(step); };
+      const step = now => { if (stage.classList.contains('snapping')) { n.textContent = fmt(to); return; } const k = Math.min(1, Math.max(0, (now - st) / dur)); const e = 1 - Math.pow(1 - k, 4); n.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step); });
   }
   function fillBars(el) { el.querySelectorAll('[data-w]').forEach(f => { f.style.width = '0'; setTimeout(() => f.style.width = f.dataset.w + '%', 700); }); }
@@ -839,6 +842,31 @@ const Player = (() => {
   stage.addEventListener('pointerleave', () => { clearTimeout(holdTimer); downAt = null; release(); });
   $('#navPrev').onclick = () => started && prev(); $('#navNext').onclick = () => started ? next() : begin();
   $('#btnPause').onclick = e => { e.stopPropagation(); setPaused(!paused); };
+  // Save the current slide as a 1080x1920 PNG. html-to-image renders through the browser itself,
+  // so container units, fonts and RTL come out exactly as on screen.
+  let h2i = null;
+  const loadH2I = () => h2i || (h2i = new Promise((res, rej) => { if (window.htmlToImage) return res(window.htmlToImage);
+    const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js';
+    sc.onload = () => res(window.htmlToImage); sc.onerror = () => { h2i = null; rej(new Error('load')); }; document.head.appendChild(sc); }));
+  $('#btnSave').onclick = async e => {
+    e.stopPropagation();
+    const btn = $('#btnSave'); if (btn.dataset.busy) return; btn.dataset.busy = '1';
+    const wasPaused = paused; if (!wasPaused) setPaused(true);
+    stage.classList.add('snapping');
+    try {
+      const lib = await loadH2I();
+      stage.querySelectorAll('.slide.active [data-count]').forEach(n => n.textContent = fmt(+n.dataset.count || 0));
+      await new Promise(r => setTimeout(r, 150));
+      const w = stage.getBoundingClientRect().width;
+      const opts = { pixelRatio: 1080 / w, cacheBust: false,
+        filter: n => !(n.classList && (n.classList.contains('btns') || n.classList.contains('paused-ind') || n.classList.contains('grain') || n.classList.contains('actions') || (n.classList.contains('slide') && !n.classList.contains('active')))) };
+      let url; try { url = await lib.toPng(stage, opts); } catch { url = await lib.toPng(stage, { ...opts, skipFonts: true }); }
+      const a = document.createElement('a'); a.href = url; a.download = `claude-wrapped-${YEAR}-${String(idx + 1).padStart(2, '0')}.png`;
+      document.body.appendChild(a); a.click(); a.remove();
+    } catch { alert('לא הצלחתי לשמור את השקף. בדקו שיש חיבור לאינטרנט ונסו שוב.'); }
+    stage.classList.remove('snapping'); delete btn.dataset.busy;
+    if (!wasPaused) setPaused(false);
+  };
   $('#btnSound').onclick = e => { e.stopPropagation(); Music.toggle(); updateSound(); };
   document.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); started ? next() : begin(); }
