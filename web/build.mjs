@@ -9,4 +9,5 @@ await build({
   loader: { '.html': 'text' }, outfile: 'dist/app.js', legalComments: 'none',
 });
 fs.copyFileSync('src/index.html', 'dist/index.html');
+for (const f of fs.readdirSync('public')) fs.copyFileSync('public/' + f, 'dist/' + f);
 console.log('built', fs.readdirSync('dist'), (fs.statSync('dist/app.js').size / 1024).toFixed(0) + ' KB');
