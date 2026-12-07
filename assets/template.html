@@ -738,7 +738,7 @@ const Card = (() => {
     { const lg = (p.legend || []).map(l => `${l.letter} ${l.word}`).join('  ·  '); let fs = 34; x.font = M(700, fs); while (fs > 18 && x.measureText(lg).width > 840) { fs -= 1; x.font = M(700, fs); } x.fillText(lg, 120, 668); }
     // two columns
     const colY = 790; const col = (title, items, cx) => { x.fillStyle = th.fg; x.font = M(700, 26); x.fillText(title, cx, colY);
-      items.slice(0, 3).forEach((it, i) => { x.font = F(800, 46); x.fillText(`${i + 1}`, cx, colY + 80 + i * 74); x.font = F(700, 44); x.fillText(ell(it, 380), cx + 52, colY + 80 + i * 74); }); };
+      items.slice(0, 3).forEach((it, i) => { x.font = F(800, 46); x.fillText(`${i + 1}`, cx, colY + 80 + i * 74); x.font = F(700, 44); x.fillText('\u2066' + ell(it, 380) + '\u2069', cx + 52, colY + 80 + i * 74); }); };
     const genres = (D.useCases || []).filter(u => u._en !== 'Everything else').map(u => u.name);
     if ((D.models || []).length) col('המודלים המובילים', D.models.map(m => m.name), 80); else col('הז׳אנרים המובילים', genres, 80);
     const sk = (D.skills || []).length ? D.skills.map(s => '/' + String(s.name).split(':').pop()) : (D.slash || []).length ? D.slash.map(s => '/' + s.name) : (D.tools || []).map(t => t.name);

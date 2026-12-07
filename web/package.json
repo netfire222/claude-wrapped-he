@@ -1,0 +1,7 @@
+{
+  "name": "claude-wrapped-he-web",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": { "esbuild": "^0.24.0", "fflate": "^0.8.2" }
+}

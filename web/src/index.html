@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>סיכום השנה שלך עם קלוד</title>
+<meta name="description" content="סיכום שנתי בסגנון ספוטיפיי ראפד לכל השיחות שלך עם קלוד, בעברית. רץ בדפדפן שלכם, שום דבר לא עולה לשרת.">
+<meta property="og:title" content="סיכום השנה שלך עם קלוד">
+<meta property="og:description" content="כמה שעות עבדתם עם קלוד השנה, מה הסקילים שהכי הפעלתם, ואיזו מתוך 12 אישיויות קלוד אתם.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9C%BB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#161412;--cream:#F3EEE3;--orange:#E2653A;--violet:#6C4BFF;--lime:#C8F43A;--muted:#6b645b}
+html,body{background:var(--cream);color:var(--ink);font-family:"Heebo",system-ui,sans-serif}
+body{min-height:100dvh;display:flex;justify-content:center;padding:28px 18px 40px;direction:rtl;text-align:right}
+main{width:100%;max-width:560px;position:relative}
+.blob{position:fixed;border-radius:50%;filter:blur(2px);z-index:0;pointer-events:none}
+.blob.a{width:260px;height:260px;background:var(--violet);top:-90px;left:-80px}
+.blob.b{width:200px;height:200px;background:var(--orange);bottom:-70px;right:-60px}
+.wrap{position:relative;z-index:1}
+.kicker{font:700 13px/1 "Heebo";letter-spacing:.02em;color:var(--orange);margin-bottom:12px}
+h1{font:900 clamp(40px,11vw,64px)/.95 "Heebo";letter-spacing:-.02em;margin-bottom:14px}
+h1 em{font-style:normal;color:var(--violet)}
+.lead{font:500 18px/1.55 "Heebo";color:#2b2722;margin-bottom:26px}
+.steps{list-style:none;display:grid;gap:10px;margin-bottom:22px}
+.steps li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px 16px}
+.steps b.n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--cream);display:grid;place-items:center;font:800 15px/1 "Heebo"}
+.steps p{font:500 15.5px/1.55 "Heebo"}
+.steps strong{font-weight:800}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:#f1ebe0;border-radius:6px;padding:0 6px}
+label.nm{display:block;font:700 14px/1 "Heebo";margin:6px 0 8px}
+input#name{width:100%;font:500 17px/1 "Heebo";padding:13px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;margin-bottom:14px;direction:rtl;text-align:right}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;min-height:170px;border:3px dashed var(--ink);border-radius:22px;background:var(--lime);cursor:pointer;padding:22px;transition:transform .15s}
+.drop:hover,.drop.over{transform:scale(1.015)}
+.drop.over{background:#dbff70}
+.drop .big{font:900 24px/1.15 "Heebo"}
+.drop .small{font:500 14.5px/1.4 "Heebo";color:#2b2722}
+.drop.busy{pointer-events:none;opacity:.75}
+.status{min-height:24px;margin-top:12px;font:700 15px/1.5 "Heebo";text-align:center}
+.status.err{color:#b3261e}
+.privacy{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font:500 14.5px/1.55 "Heebo";color:var(--muted)}
+.links{margin-top:26px;display:grid;gap:8px;font:500 14.5px/1.55 "Heebo"}
+.links a{color:var(--ink);font-weight:700}
+.note{background:#fff7e8;border-right:4px solid var(--orange);border-radius:10px;padding:10px 14px;font:500 14px/1.55 "Heebo";margin-bottom:22px}
+footer{margin-top:30px;padding-top:16px;border-top:2px solid rgba(22,20,18,.12);font:500 12.5px/1.6 "Heebo";color:var(--muted)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<div class="blob a"></div><div class="blob b"></div>
+<main><div class="wrap">
+  <div class="kicker">✻ סיכום שנתי, כמו בספוטיפיי</div>
+  <h1>השנה שלך<br>עם <em>קלוד</em></h1>
+  <p class="lead">כמה שעות עבדתם עם קלוד השנה, מה הסקילים שהכי הפעלתם, מה היה היום הכי עמוס, ואיזו מתוך 12 אישיויות קלוד אתם. סטורי עם מוזיקה, בעברית.</p>
+
+  <ol class="steps">
+    <li><b class="n">1</b><p>במחשב, נכנסים ל-<span class="ltr">claude.ai</span> ← <strong>הגדרות</strong> ← <strong>פרטיות</strong> ← <strong>ייצוא נתונים</strong>.</p></li>
+    <li><b class="n">2</b><p>תוך כמה דקות מגיע מייל. מורידים ממנו את הקובץ <span class="ltr">conversations-000.zip</span> ומחכים שההורדה תסתיים.</p></li>
+    <li><b class="n">3</b><p>גוררים את הקובץ לכאן, והסיכום שלכם מוכן.</p></li>
+  </ol>
+  <div class="note">הייצוא זמין רק מהאתר או מאפליקציית הדסקטופ, לא מהאפליקציה בטלפון. הקישורים במייל עובדים פעם אחת, אז לוחצים רק על הקובץ של השיחות.</div>
+
+  <label class="nm" for="name">איך לקרוא לכם בסיכום?</label>
+  <input id="name" type="text" placeholder="השם שלכם" maxlength="24" autocomplete="given-name">
+
+  <div class="drop" id="drop" role="button" tabindex="0" aria-label="בחירת קובץ הייצוא">
+    <div class="big">גררו לכאן את הקובץ</div>
+    <div class="small">או לחצו כדי לבחור את <span class="ltr">conversations-000.zip</span></div>
+  </div>
+  <input type="file" id="file" accept=".zip,.json,application/zip,application/json" hidden>
+  <div class="status" id="status" aria-live="polite"></div>
+
+  <p class="privacy">🔒 <span>הקובץ נקרא רק בדפדפן שלכם, במכשיר שלכם. שום שיחה לא עולה לשום שרת.</span></p>
+
+  <div class="links">
+    <a href="#" id="demo">רוצים לראות דוגמה קודם? ←</a>
+    <span>עובדים עם Claude Code? יש גם גרסה שקוראת את הסשנים מהמחשב: <a href="https://github.com/netfire222/claude-wrapped-he" target="_blank" rel="noopener">לריפו ב-GitHub</a></span>
+  </div>
+
+  <footer>גרסה עברית: <a href="https://netaneles.com" target="_blank" rel="noopener">נתנאל אסטריכר</a>. מבוסס על Claude Wrapped של Nate Herk (רישיון MIT). פרויקט לא רשמי, לא קשור ל-Anthropic או לספוטיפיי.</footer>
+</div></main>
+<script src="app.js"></script>
+</body>
+</html>
